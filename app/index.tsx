@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Link } from "expo-router";
-import { ScrollView, StyleSheet, Text, View, Pressable } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 interface TransactionItemProps {
   title: string;
@@ -53,8 +53,19 @@ const BottomNav = () => {
   return (
     <View style={styles.navBar}>
       <Ionicons name="home-outline" size={28} color="#4C3FF1" />
-      <Ionicons name="sync-circle-outline" size={28} color="#777" />
-      <Ionicons name="stats-chart-outline" size={28} color="#777" />
+
+      <Link href="/transactions" asChild>
+        <Pressable>
+          <Ionicons name="sync-circle-outline" size={28} color="#777" />
+        </Pressable>
+      </Link>
+
+      <Link href="/insights" asChild>
+        <Pressable>
+          <Ionicons name="stats-chart-outline" size={28} color="#777" />
+        </Pressable>
+      </Link>
+
       <Ionicons name="person-outline" size={28} color="#777" />
     </View>
   );
@@ -64,7 +75,6 @@ export default function HomePage() {
   return (
     <View style={styles.screen}>
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
-        {/* Header */}
         <View style={styles.header}>
           <Ionicons name="person-circle-outline" size={34} color="#000" />
           <Text style={styles.headerName}>Prince Pande</Text>
@@ -80,35 +90,45 @@ export default function HomePage() {
           </View>
         </View>
 
-        {/* Balance */}
         <View style={styles.balanceCard}>
           <Text style={styles.balanceLabel}>Balance</Text>
           <Text style={styles.balanceAmount}>$196.00</Text>
         </View>
 
-        <View style={{
-                paddingVertical: 12,
-                paddingHorizontal: 20,
-                borderRadius: 10,
-                flexWrap: "nowrap"
-              }}>
-          <Text style={{
-            fontSize: 20,
-            fontWeight: "bold",
-            alignItems: "flex-start"
-            }}>Latest Activity</Text>
+        <View
+          style={{
+            paddingVertical: 12,
+            paddingHorizontal: 20,
+            borderRadius: 10,
+            flexWrap: "nowrap",
+          }}
+        >
+          <Text
+            style={{
+              fontSize: 20,
+              fontWeight: "bold",
+              alignItems: "flex-start",
+            }}
+          >
+            Latest Activity
+          </Text>
           <Link href="/transactions" asChild>
-            <Pressable style={{alignItems: "flex-end"}}>
-              <Text style={{ color: "#4C3FF1", fontSize: 16 }}>
-                View all
-              </Text>
+            <Pressable style={{ alignItems: "flex-end" }}>
+              <Text style={{ color: "#4C3FF1", fontSize: 16 }}>View all</Text>
             </Pressable>
           </Link>
         </View>
 
-        {/* Transactions */}
-        <TransactionItem title="Tuition" date="25 November 2025" amount={-1403} />
-        <TransactionItem title="Company Pay" date="25 November 2025" amount={1599} />
+        <TransactionItem
+          title="Tuition"
+          date="25 November 2025"
+          amount={-1403}
+        />
+        <TransactionItem
+          title="Company Pay"
+          date="25 November 2025"
+          amount={1599}
+        />
 
         <View style={{ height: 90 }} />
       </ScrollView>

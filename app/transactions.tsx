@@ -1,6 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
+import { Link } from "expo-router";
 import React from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 interface TransactionItemProps {
   title: string;
@@ -52,9 +53,17 @@ const TransactionItem: React.FC<TransactionItemProps> = ({
 const BottomNav = () => {
   return (
     <View style={styles.navBar}>
-      <Ionicons name="home-outline" size={28} color="#777" />
+      <Link href="/" asChild>
+        <Pressable>
+            <Ionicons name="home-outline" size={28} color="#777" />
+        </Pressable>
+      </Link>
       <Ionicons name="sync-circle-outline" size={28} color="#4C3FF1" />
-      <Ionicons name="stats-chart-outline" size={28} color="#777" />
+      <Link href="/insights" asChild>
+        <Pressable>
+            <Ionicons name="stats-chart-outline" size={28} color="#777" />
+        </Pressable>
+      </Link>
       <Ionicons name="person-outline" size={28} color="#777" />
     </View>
   );
@@ -64,7 +73,6 @@ const Transactions = () => {
   return (
     <View style={styles.screen}>
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
-        {/* HEADER */}
         <View style={styles.header}>
           <Ionicons name="person-circle-outline" size={34} color="#000" />
           <Text style={styles.headerName}>Prince Pande</Text>
@@ -80,13 +88,11 @@ const Transactions = () => {
           </View>
         </View>
 
-        {/* BALANCE CARD */}
         <View style={styles.balanceCard}>
           <Text style={styles.balanceLabel}>Balance</Text>
           <Text style={styles.balanceAmount}>$196.00</Text>
         </View>
 
-        {/* TRANSACTIONS */}
         <TransactionItem title="Tuition" date="25 November 2025" amount={-1403.0} />
         <TransactionItem title="Company Pay" date="25 November 2025" amount={1599.0} />
         <TransactionItem title="A&W" date="25 November 2025" amount={-23.55} />
